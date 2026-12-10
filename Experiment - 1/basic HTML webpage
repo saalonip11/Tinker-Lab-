@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic HTML Page</title>
+</head>
+<body>
+
+    <h1>Welcome to My Webpage</h1>
+
+    <p>This is a <b>bold</b> text.</p>
+    <p>This is an <i>italic</i> text.</p>
+    <p>This is an <u>underlined</u> text.</p>
+
+    <h2>Subjects</h2>
+    <ul>
+        <li>Mathematics</li>
+        <li>Physics</li>
+        <li>Programming</li>
+    </ul>
+
+    <h2>Hobbies</h2>
+    <ol>
+        <li>Reading</li>
+        <li>Coding</li>
+        <li>Music</li>
+    </ol>
+
+    <h2>Student Details</h2>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Course</th>
+        </tr>
+        <tr>
+            <td>Saaloni</td>
+            <td>101</td>
+            <td>CSE</td>
+        </tr>
+        <tr>
+            <td>Janhavi</td>
+            <td>102</td>
+            <td>CSE</td>
+        </tr>
+    </table>
+
+</body>
+</html>
