@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saaloni Paunikar | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f5f0;
+    color: #263447;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #172638;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #d8b8a5;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #f7f5f0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d8b8a5;
+}
+
+/* PAGE SECTIONS */
+
+.page {
+    display: none;
+    min-height: 80vh;
+    padding: 70px 10%;
+    animation: appear 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+
+#home {
+    min-height: 85vh;
+    display: none;
+    align-items: center;
+}
+
+#home.active {
+    display: flex;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+}
+
+.small-heading {
+    color: #95645b;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    color: #172638;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #95645b;
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #68717d;
+    max-width: 570px;
+    margin-bottom: 28px;
+}
+
+.button {
+    display: inline-block;
+    background: #172638;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border: 1px solid #172638;
+    margin: 5px 8px 5px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #95645b;
+    border-color: #95645b;
+}
+
+.button.light {
+    background: transparent;
+    color: #172638;
+}
+
+.profile-card {
+    background: #172638;
+    color: white;
+    padding: 50px 25px;
+    text-align: center;
+    box-shadow: 12px 12px 0 #d8b8a5;
+}
+
+.profile-circle {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #d8b8a5;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: #d8b8a5;
+}
+
+.profile-card h2 {
+    font-size: 22px;
+}
+
+.profile-card p {
+    color: #d8b8a5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h1 {
+    color: #172638;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #68717d;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: white;
+    padding: 35px;
+    border-left: 4px solid #95645b;
+    margin-bottom: 30px;
+}
+
+.about-box h2 {
+    color: #172638;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: #68717d;
+    margin-bottom: 10px;
+}
+
+.education {
+    background: #eae5dc;
+    padding: 25px;
+    margin-top: 15px;
+}
+
+.education h3 {
+    color: #172638;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill {
+    background: #172638;
+    color: white;
+    padding: 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: #95645b;
+    transform: translateY(-4px);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    background: white;
+    border: 1px solid #e5e0d8;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23,38,56,0.08);
+}
+
+.project-image {
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #172638;
+    color: #d8b8a5;
+    font-size: 45px;
+    letter-spacing: 4px;
+}
+
+.project:nth-child(2) .project-image {
+    background: #596b5c;
+}
+
+.project:nth-child(3) .project-image {
+    background: #95645b;
+}
+
+.project:nth-child(4) .project-image {
+    background: #77716a;
+}
+
+.project-content {
+    padding: 25px;
+}
+
+.project-content small {
+    color: #95645b;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.project-content h2 {
+    color: #172638;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.project-content p {
+    color: #68717d;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+}
+
+.contact-info {
+    background: #172638;
+    color: white;
+    padding: 35px;
+}
+
+.contact-info h2 {
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: #d5d8dc;
+    margin-bottom: 25px;
+}
+
+.contact-info h3 {
+    color: #d8b8a5;
+    font-size: 15px;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5e0d8;
+}
+
+.contact-form label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8d5ce;
+    background: #faf9f6;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #95645b;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #172638;
+    color: #d5d8dc;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .page {
+        padding: 45px 7%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-card {
+        max-width: 350px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .section-heading h1 {
+        font-size: 30px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SP.</div>
+
+    <nav>
+        <a href="#home" onclick="showPage('home')">Home</a>
+        <a href="#about" onclick="showPage('about')">About</a>
+        <a href="#projects" onclick="showPage('projects')">Projects</a>
+        <a href="#contact" onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div>
+            <div class="small-heading">WELCOME TO MY PORTFOLIO</div>
+
+            <h1>Hello, I'm <span>Saaloni Paunikar.</span></h1>
+
+            <h2>Computer Science Engineering Student</h2>
+
+            <p>
+                I am a first-year B.Tech student passionate about
+                technology, programming and creative problem-solving.
+                I enjoy exploring new ideas, learning new skills
+                and transforming knowledge into practical experiences.
+            </p>
+
+            <a href="#about" class="button"
+               onclick="showPage('about')">Discover More</a>
+
+            <a href="#projects" class="button light"
+               onclick="showPage('projects')">View My Work</a>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-circle">SP</div>
+            <h2>Saaloni Paunikar</h2>
+            <p>LEARN • CREATE • GROW</p>
+            <p>Computer Science & Engineering</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="section-heading">
+        <div class="small-heading">GET TO KNOW ME</div>
+        <h1>About Me</h1>
+        <p>My academic journey, skills and interests.</p>
+    </div>
+
+    <div class="about-box">
+        <h2>Who Am I?</h2>
+
+        <p>
+            I am Saaloni Paunikar, a first-year Computer Science
+            and Engineering student at Symbiosis Institute of
+            Technology, Nagpur.
+        </p>
+
+        <p>
+            I am interested in understanding how technology works
+            and developing solutions through programming.
+            I believe that curiosity, consistency and practical
+            learning are important for personal and professional growth.
+        </p>
+    </div>
+
+    <div class="about-box">
+        <h2>Education</h2>
+
+        <div class="education">
+            <div class="small-heading">CURRENT EDUCATION</div>
+            <h3>Bachelor of Technology (B.Tech)</h3>
+            <p>Computer Science and Engineering</p>
+            <p>Symbiosis Institute of Technology, Nagpur</p>
+            <p>First Year</p>
+        </div>
+    </div>
+
+    <div class="about-box">
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">C Programming</div>
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">Arduino</div>
+        </div>
+    </div>
+
+    <div class="about-box">
+        <h2>Areas of Interest</h2>
+        <p>• Web Development</p>
+        <p>• Programming and Problem Solving</p>
+        <p>• Emerging Technologies</p>
+        <p>• Creative and Technical Projects</p>
+    </div>
+
+</section>
+
+<!-- PROJECTS PAGE -->
+
+<section id="projects" class="page">
+
+    <div class="section-heading">
+        <div class="small-heading">MY WORK</div>
+        <h1>Projects & Experience</h1>
+        <p>Some of my academic and practical learning experiences.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project">
+            <div class="project-image">01</div>
+            <div class="project-content">
+                <small>WEB DEVELOPMENT</small>
+                <h2>Personal Portfolio Website</h2>
+                <p>
+                    A responsive personal portfolio developed
+                    using HTML and CSS to present my profile,
+                    education, skills and projects.
+                </p>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-image">02</div>
+            <div class="project-content">
+                <small>ARDUINO PROJECT</small>
+                <h2>Smart Street Light</h2>
+                <p>
+                    An automated lighting system using an Arduino
+                    and LDR sensor to control lights based on
+                    surrounding light conditions.
+                </p>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-image">03</div>
+            <div class="project-content">
+                <small>ARDUINO PROJECT</small>
+                <h2>Smart Temperature Monitoring</h2>
+                <p>
+                    A temperature monitoring system using a sensor
+                    and Arduino to measure and display temperature.
+                </p>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-image">04</div>
+            <div class="project-content">
+                <small>PROGRAMMING</small>
+                <h2>C Programming</h2>
+                <p>
+                    Practical programming exercises focused on
+                    logic building, problem-solving and programming
+                    fundamentals.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section id="contact" class="page">
+
+    <div class="section-heading">
+        <div class="small-heading">LET'S CONNECT</div>
+        <h1>Contact Me</h1>
+        <p>Have a question or an idea? Feel free to get in touch.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+
+            <p>
+                I am always interested in learning, connecting
+                and discussing technology and creative ideas.
+            </p>
+
+            <h3>Email Address</h3>
+            <p>saalonipaunikar1@gmail.com</p>
+
+            <h3>Institution</h3>
+            <p>Symbiosis Institute of Technology, Nagpur</p>
+
+            <h3>Course</h3>
+            <p>B.Tech – Computer Science and Engineering</p>
+        </div>
+
+        <form class="contact-form"
+              action="mailto:saalonipaunikar1@gmail.com"
+              method="post" enctype="text/plain">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="Name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="Email"
+                   placeholder="Enter your email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="Subject"
+                   placeholder="Enter the subject">
+
+            <label for="message">Your Message</label>
+            <textarea id="message" name="Message" rows="5"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit" class="button">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Saaloni Paunikar | All Rights Reserved</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
