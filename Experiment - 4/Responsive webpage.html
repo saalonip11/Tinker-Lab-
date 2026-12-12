@@ -1,48 +1,86 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Responsive Webpage</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saaloni Paunikar | Portfolio</title>
 
     <style>
-        body {
-            font-family: Arial;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
         }
 
         header {
-            background-color: navy;
+            background-color: #243447;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 35px 15px;
+        }
+
+        nav {
+            background-color: #182635;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        nav a:hover {
+            color: #b9d6e8;
+        }
+
+        section {
+            background-color: white;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 8px;
         }
 
         h2 {
-            text-align: center;
+            color: #243447;
+            margin-bottom: 12px;
         }
 
-        .container {
-            display: flex;
-            justify-content: space-around;
-            padding: 20px;
-        }
-
-        .box {
-            background-color: lightblue;
-            padding: 30px;
-            margin: 10px;
+        ul {
+            padding-left: 25px;
         }
 
         footer {
-            background-color: navy;
+            background-color: #243447;
             color: white;
             text-align: center;
-            padding: 10px;
+            padding: 18px;
+            margin-top: 30px;
         }
 
         @media (max-width: 600px) {
-            .container {
-                flex-direction: column;
+            nav a {
+                display: block;
+                margin: 8px;
+            }
+
+            section {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            header {
+                padding: 25px 10px;
             }
         }
     </style>
@@ -51,19 +89,54 @@
 <body>
 
     <header>
-        <h1>My Website</h1>
+        <h1>Saaloni Paunikar</h1>
+        <p>Computer Science Engineering Student</p>
+        <p>Welcome to My Personal Portfolio</p>
     </header>
 
-    <h2>Welcome</h2>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    <div class="container">
-        <div class="box">HTML</div>
-        <div class="box">CSS</div>
-        <div class="box">JavaScript</div>
-    </div>
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            Hello! I am Saaloni Paunikar, a first-year Computer Science
+            Engineering student at Symbiosis Institute of Technology,
+            Nagpur. I am interested in programming, technology and
+            learning new skills.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>My Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>C Programming</li>
+            <li>Python</li>
+            <li>Java</li>
+            <li>Problem Solving</li>
+        </ul>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p>Computer Science and Engineering</p>
+        <p>Symbiosis Institute of Technology, Nagpur</p>
+        <p>First Year</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: saalonipaunikar1@gmail.com</p>
+    </section>
 
     <footer>
-        <p>My Responsive Website</p>
+        <p>&copy; 2026 Saaloni Paunikar. All Rights Reserved.</p>
     </footer>
 
 </body>
